@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Class Act Detroit is a 501(c)(3) nonprofit using hip hop to reach, teach, and create equity for BIPOC working families in Detroit.">
+  <title>Class Act Detroit — Kids. Community. Hip Hop.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange:    #F16523;
+      --yellow:    #EEE806;
+      --purple:    #D14297;
+      --green:     #40B449;
+      --blue:      #3B52E8;
+      --offwhite:  #EBE1EF;
+      --black:     #000000;
+      --white:     #ffffff;
+      --font:      'Space Grotesk', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--white); color: var(--black); overflow-x: hidden; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── SECTION LABEL ── */
+    .label {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--black);
+      color: var(--white);
+      padding: 5px 14px;
+      margin-bottom: 1.25rem;
+    }
+    .label--light { background: var(--white); color: var(--black); }
+
+    /* ── IMPERFECT HIGHLIGHT BOX ── */
+    .hl {
+      position: relative;
+      display: inline;
+      isolation: isolate;
+    }
+    .hl::before {
+      content: '';
+      position: absolute;
+      inset: -3px -7px -3px -5px;
+      background: var(--yellow);
+      z-index: -1;
+      clip-path: polygon(1% 8%, 0% 0%, 99% 2%, 100% 86%, 97% 100%, 0% 97%);
+      transform: rotate(-0.4deg);
+    }
+    .hl--black::before  { background: var(--black); }
+    .hl--orange::before { background: var(--orange); }
+    .hl--white::before  { background: var(--white); }
+    .hl--black { color: var(--yellow); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgba(0,0,0,0.25); }
+    .btn--dark   { background: var(--black); color: var(--yellow); }
+    .btn--yellow { background: var(--yellow); color: var(--black); }
+    .btn--orange { background: var(--orange); color: var(--white); }
+    .btn--white  { background: var(--white);  color: var(--black); }
+    .btn--green  { background: var(--green);  color: var(--black); }
+    .btn--purple { background: var(--purple); color: var(--white); }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 66px;
+    }
+    .nav-logo { display: flex; align-items: baseline; gap: 8px; }
+    .nav-wordmark {
+      font-size: 1.3rem; font-weight: 700; color: var(--white);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .nav-wordmark .y { color: var(--yellow); }
+    .nav-city {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--orange);
+      align-self: flex-end; margin-bottom: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 1.75rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.75);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links .nav-donate {
+      background: var(--orange); color: var(--white) !important;
+      padding: 8px 18px; transition: background 0.2s, color 0.2s !important;
+    }
+    .nav-links .nav-donate:hover { background: var(--yellow); color: var(--black) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--orange);
+      min-height: calc(100vh - 66px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: var(--white);
+      clip-path: polygon(0 60%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    /* decorative circles */
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      border: 3px solid rgba(0,0,0,0.1); pointer-events: none;
+    }
+    .hero-ring:nth-child(1) { width:420px; height:420px; top:-180px; right:-120px; }
+    .hero-ring:nth-child(2) { width:200px; height:200px; bottom:80px; left:5%; opacity:.5; }
+    .hero-ring:nth-child(3) { width:80px;  height:80px;  top:18%;  left:20%; opacity:.4; }
+
+    .hero-badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--black);
+      background: var(--yellow); padding: 5px 14px;
+      clip-path: polygon(0% 12%, 2% 0%, 98% 2%, 100% 86%, 97% 100%, 1% 97%);
+      margin-bottom: 1.75rem; position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8.5vw, 6.5rem);
+      font-weight: 700; line-height: 1.06;
+      letter-spacing: -0.03em; color: var(--black);
+      margin-bottom: 2.75rem; position: relative; z-index: 1;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* ── TICKER STRIP ── */
+    .ticker {
+      background: var(--black); padding: 1rem 0; overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      letter-spacing: 0.04em; padding: 0 2.5rem;
+      display: flex; align-items: center; gap: 2.5rem;
+    }
+    .ticker-item::after { content: '✦'; color: var(--yellow); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 8rem 2rem 6rem;
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .about-text h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.75; color: #2a2a2a; margin-bottom: 1rem;
+    }
+    .about-text .btn { margin-top: 1.5rem; }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .stat-box { padding: 2.5rem 2rem; }
+    .stat-box:nth-child(1) { background: var(--black); color: var(--white); }
+    .stat-box:nth-child(2) { background: var(--orange); }
+    .stat-box:nth-child(3) { background: var(--yellow); }
+    .stat-box:nth-child(4) { background: var(--purple); color: var(--white); }
+    .stat-num {
+      display: block; font-size: 3.5rem; font-weight: 700;
+      line-height: 1; letter-spacing: -0.04em;
+    }
+    .stat-lbl {
+      display: block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.4rem; opacity: 0.85;
+    }
+
+    /* ── PROGRAMS ── */
+    .programs { background: var(--black); padding: 7rem 2rem; }
+    .programs-inner { max-width: 1180px; margin: 0 auto; }
+    .programs-hd {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .programs-hd h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; color: var(--white);
+      letter-spacing: -0.025em; line-height: 1.1;
+    }
+    .prog-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+    }
+    .prog-card { padding: 2.5rem 1.75rem; transition: transform 0.2s; }
+    .prog-card:hover { transform: translateY(-4px); }
+    .prog-card:nth-child(1) { background: var(--orange); }
+    .prog-card:nth-child(2) { background: var(--yellow); }
+    .prog-card:nth-child(3) { background: var(--purple); color: var(--white); }
+    .prog-card:nth-child(4) { background: var(--green); }
+    .prog-card:nth-child(5) { background: var(--blue); color: var(--white); }
+    .prog-icon { font-size: 2.2rem; margin-bottom: 1.25rem; display: block; }
+    .prog-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.2; }
+    .prog-card p  { font-size: 0.85rem; line-height: 1.55; opacity: 0.85; }
+
+    /* ── EQUITY / MISSION ── */
+    .equity { background: var(--yellow); padding: 8rem 2rem; }
+    .equity-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .equity-inner h2 {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .equity-inner p {
+      font-size: 1.1rem; line-height: 1.75;
+      max-width: 640px; margin: 0 auto 1rem;
+    }
+    .pillars {
+      display: flex; gap: 1rem; justify-content: center;
+      flex-wrap: wrap; margin-top: 3rem;
+    }
+    .pillar {
+      padding: 10px 24px; font-weight: 700; font-size: 1rem;
+    }
+    .pillar:nth-child(1) { background: var(--black); color: var(--yellow); }
+    .pillar:nth-child(2) { background: var(--orange); color: var(--white); }
+    .pillar:nth-child(3) { background: var(--purple); color: var(--white); }
+    .pillar:nth-child(4) { background: var(--green);  color: var(--black); }
+
+    /* ── IMPACT ── */
+    .impact { background: var(--orange); padding: 7rem 2rem; }
+    .impact-inner { max-width: 1180px; margin: 0 auto; }
+    .impact-inner h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--white);
+      letter-spacing: -0.025em; margin-bottom: 3rem;
+    }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .impact-box { padding: 3.5rem 2.5rem; }
+    .impact-box:nth-child(1) { background: var(--black); }
+    .impact-box:nth-child(2) { background: var(--purple); }
+    .impact-box:nth-child(3) { background: var(--green); }
+    .impact-num {
+      display: block;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 700; line-height: 1; letter-spacing: -0.04em;
+      color: var(--yellow);
+    }
+    .impact-box:nth-child(3) .impact-num { color: var(--black); }
+    .impact-desc {
+      display: block; font-size: 0.95rem; font-weight: 500;
+      color: var(--white); margin-top: 0.75rem; line-height: 1.5;
+    }
+    .impact-box:nth-child(3) .impact-desc { color: var(--black); }
+
+    /* ── GET INVOLVED ── */
+    .get-involved { padding: 8rem 2rem; background: var(--offwhite); }
+    .get-involved-inner { max-width: 1180px; margin: 0 auto; }
+    .get-involved-inner h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; letter-spacing: -0.025em; margin-bottom: 3rem;
+    }
+    .involve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .involve-card {
+      padding: 3rem 2.5rem; background: var(--white);
+      border-top: 6px solid var(--black); transition: transform 0.2s;
+    }
+    .involve-card:hover { transform: translateY(-4px); }
+    .involve-card:nth-child(1) { border-color: var(--orange); }
+    .involve-card:nth-child(2) { border-color: var(--green); }
+    .involve-card:nth-child(3) { border-color: var(--purple); background: var(--purple); color: var(--white); }
+    .involve-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .involve-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .involve-card p {
+      font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.75rem; color: #444;
+    }
+    .involve-card:nth-child(3) p { color: rgba(255,255,255,0.85); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { background: var(--green); padding: 5.5rem 2rem; text-align: center; }
+    .newsletter-inner { max-width: 580px; margin: 0 auto; }
+    .newsletter h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem;
+    }
+    .newsletter p { font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+    .nl-form { display: flex; gap: 0; }
+    .nl-form input[type="email"] {
+      flex: 1; padding: 14px 18px;
+      font-family: var(--font); font-size: 1rem;
+      border: 3px solid var(--black); border-right: none;
+      background: var(--white); outline: none; min-width: 0;
+    }
+    .nl-form input[type="email"]:focus { border-color: var(--orange); }
+    .nl-form .btn { border: 3px solid var(--black); border-left: none; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 5rem 2rem 2.5rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem;
+    }
+    .footer-wordmark {
+      font-size: 1.5rem; font-weight: 700; color: var(--yellow);
+      letter-spacing: -0.02em; margin-bottom: 0.75rem;
+    }
+    .footer-wordmark .o { color: var(--orange); }
+    .footer-tag { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0.35rem; }
+    .footer-501 { font-size: 0.72rem; color: rgba(255,255,255,0.3); line-height: 1.5; }
+    .footer-col h4 {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li + li { margin-top: 0.6rem; }
+    .footer-col a { font-size: 0.88rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--yellow); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.28); }
+    .socials { display: flex; gap: 1.25rem; }
+    .socials a {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4); transition: color 0.2s;
+    }
+    .socials a:hover { color: var(--yellow); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .prog-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 66px; left: 0; right: 0;
+        background: var(--black); padding: 1.5rem 2rem; gap: 1.25rem;
+        z-index: 100; border-top: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .prog-grid { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .involve-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .prog-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .nl-form { flex-direction: column; }
+      .nl-form input[type="email"] { border-right: 3px solid var(--black); border-bottom: none; }
+      .nl-form .btn { border-left: 3px solid var(--black); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Class Act Detroit home">
+    <span class="nav-wordmark">CLA<span class="y">S</span>s Ac<span class="y">T</span></span>
+    <span class="nav-city">Detroit</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#get-involved">Get Involved</a></li>
+    <li><a href="#donate" class="nav-donate">Donate</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <p class="hero-badge">Detroit · 501(c)(3) Nonprofit</p>
+
+  <h1 id="hero-h1">
+    Teaching Kids<br>
+    Self-Expression<br>
+    Through <span class="hl">Hip Hop</span>
+  </h1>
+
+  <div class="hero-ctas">
+    <a href="#donate" class="btn btn--dark">Donate Now</a>
+    <a href="#programs" class="btn btn--white">Our Programs</a>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item">Kids</div>
+    <div class="ticker-item">Community</div>
+    <div class="ticker-item">Hip Hop</div>
+    <div class="ticker-item">Detroit</div>
+    <div class="ticker-item">Equity</div>
+    <div class="ticker-item">Expression</div>
+    <div class="ticker-item">Creativity</div>
+    <div class="ticker-item">Confidence</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">Kids</div>
+    <div class="ticker-item">Community</div>
+    <div class="ticker-item">Hip Hop</div>
+    <div class="ticker-item">Detroit</div>
+    <div class="ticker-item">Equity</div>
+    <div class="ticker-item">Expression</div>
+    <div class="ticker-item">Creativity</div>
+    <div class="ticker-item">Confidence</div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about" aria-labelledby="about-h2">
+  <div class="about-text">
+    <div class="label">About Us</div>
+    <h2 id="about-h2">
+      We Reach &amp; Teach<br>
+      Through <span class="hl">Hip Hop</span>
+    </h2>
+    <p>
+      Class Act Detroit is a 501(c)(3) nonprofit rooted in the belief that hip hop is more than music — it's a language, a culture, and a powerful tool for education, healing, and equity.
+    </p>
+    <p>
+      We use the four pillars of hip hop — MC, DJ, breakdancing, and visual art — alongside beat-making and music production to reach BIPOC youth and their families across Detroit, building confidence, creative expression, and community connection.
+    </p>
+    <p>
+      Every program is designed to meet families where they are, remove barriers to access, and create real pathways to opportunity for kids who deserve to be seen and heard.
+    </p>
+    <a href="#get-involved" class="btn btn--dark">Join Our Community</a>
+  </div>
+
+  <div class="stat-grid" role="list" aria-label="Impact at a glance">
+    <div class="stat-box" role="listitem">
+      <span class="stat-num">500+</span>
+      <span class="stat-lbl">Kids Served Annually</span>
+    </div>
+    <div class="stat-box" role="listitem">
+      <span class="stat-num">10+</span>
+      <span class="stat-lbl">Years in Detroit</span>
+    </div>
+    <div class="stat-box" role="listitem">
+      <span class="stat-num">100%</span>
+      <span class="stat-lbl">BIPOC Youth Served</span>
+    </div>
+    <div class="stat-box" role="listitem">
+      <span class="stat-num">Free</span>
+      <span class="stat-lbl">Programs for Families in Need</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMS ═══ -->
+<section class="programs" id="programs" aria-labelledby="programs-h2">
+  <div class="programs-inner">
+    <div class="programs-hd">
+      <div>
+        <div class="label label--light">What We Do</div>
+        <h2 id="programs-h2">
+          Five Ways We<br>
+          <span class="hl">Express</span> Ourselves
+        </h2>
+      </div>
+      <a href="#get-involved" class="btn btn--yellow">Enroll Your Child</a>
+    </div>
+
+    <div class="prog-grid">
+      <article class="prog-card">
+        <span class="prog-icon" aria-hidden="true">🎤</span>
+        <h3>Rap &amp; Spoken Word</h3>
+        <p>Kids find their voice through lyric-writing, storytelling, and performance. We teach rhyme, rhythm, and the power of words.</p>
+      </article>
+      <article class="prog-card">
+        <span class="prog-icon" aria-hidden="true">🎧</span>
+        <h3>Beat Making &amp; Production</h3>
+        <p>From drum pads to DAWs — students build beats, arrange tracks, and produce original music from scratch.</p>
+      </article>
+      <article class="prog-card">
+        <span class="prog-icon" aria-hidden="true">🕺</span>
+        <h3>Hip Hop Dance</h3>
+        <p>Breaking, popping, locking — our instructors teach the physical language of hip hop and build confidence through movement.</p>
+      </article>
+      <article class="prog-card">
+        <span class="prog-icon" aria-hidden="true">🎛️</span>
+        <h3>DJ Arts</h3>
+        <p>Turntablism, mixing, and the history of the DJ. Students go from listeners to controllers of the room.</p>
+      </article>
+      <article class="prog-card">
+        <span class="prog-icon" aria-hidden="true">🎨</span>
+        <h3>Visual Art &amp; Design</h3>
+        <p>We celebrate the visual pillar of hip hop — lettering, murals, and design — as a powerful and legitimate art form.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EQUITY MISSION ═══ -->
+<section class="equity" aria-labelledby="equity-h2">
+  <div class="equity-inner">
+    <div class="label">Our Mission</div>
+    <h2 id="equity-h2">
+      Creating Equity for<br>
+      <span class="hl hl--black">BIPOC Families</span><br>
+      in Detroit
+    </h2>
+    <p>
+      Too many Detroit kids are left out of arts education. Class Act exists to flip that script. We partner directly with working families — eliminating cost barriers, going to their neighborhoods, and building programs rooted in their culture.
+    </p>
+    <p>
+      Hip hop was born from communities like ours. When we teach it, we're not just teaching music — we're teaching history, identity, and self-worth.
+    </p>
+    <div class="pillars">
+      <span class="pillar">Access</span>
+      <span class="pillar">Creativity</span>
+      <span class="pillar">Community</span>
+      <span class="pillar">Expression</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT ═══ -->
+<section class="impact" id="impact" aria-labelledby="impact-h2">
+  <div class="impact-inner">
+    <div class="label">Our Impact</div>
+    <h2 id="impact-h2">
+      The Numbers<br>
+      <span class="hl hl--white">Speak</span> for Themselves
+    </h2>
+    <div class="impact-grid">
+      <div class="impact-box">
+        <span class="impact-num">500+</span>
+        <span class="impact-desc">Young people reached every year through workshops, classes, and community events</span>
+      </div>
+      <div class="impact-box">
+        <span class="impact-num">15+</span>
+        <span class="impact-desc">Partner schools and community organizations across Metro Detroit</span>
+      </div>
+      <div class="impact-box">
+        <span class="impact-num">100%</span>
+        <span class="impact-desc">Of youth served identify as BIPOC — representation in arts education matters</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GET INVOLVED ═══ -->
+<section class="get-involved" id="get-involved" aria-labelledby="involve-h2">
+  <div class="get-involved-inner">
+    <div class="label">Get Involved</div>
+    <h2 id="involve-h2">
+      Three Ways to<br>
+      <span class="hl">Show Up</span>
+    </h2>
+    <div class="involve-grid">
+      <div class="involve-card">
+        <span class="involve-icon" aria-hidden="true">👦🏾</span>
+        <h3>Enroll Your Child</h3>
+        <p>Our programs are open to BIPOC youth across Detroit. Sliding-scale and free options available. No experience needed — just curiosity and a love of music.</p>
+        <a href="mailto:rashard@classactdetroit.org?subject=Enrollment%20Inquiry" class="btn btn--orange">Enroll Now</a>
+      </div>
+      <div class="involve-card">
+        <span class="involve-icon" aria-hidden="true">🙌🏾</span>
+        <h3>Volunteer</h3>
+        <p>Musicians, educators, artists, and organizers — we need people who believe in the power of hip hop to show up for Detroit's youth. Join our team.</p>
+        <a href="mailto:rashard@classactdetroit.org?subject=Volunteer%20Inquiry" class="btn btn--green">Get Involved</a>
+      </div>
+      <div class="involve-card" id="donate">
+        <span class="involve-icon" aria-hidden="true">💛</span>
+        <h3>Donate</h3>
+        <p>Your contribution keeps our programs free and accessible. Every dollar goes toward instruments, instruction, and impact for kids who deserve it most.</p>
+        <a href="mailto:rashard@classactdetroit.org?subject=Donation%20Inquiry" class="btn btn--yellow">Make a Gift</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="newsletter" aria-labelledby="nl-h2">
+  <div class="newsletter-inner">
+    <div class="label">Stay Connected</div>
+    <h2 id="nl-h2">Get Updates on<br><span class="hl hl--black">Detroit Hip Hop</span></h2>
+    <p>Events, workshops, open enrollment dates, and community news — straight to your inbox.</p>
+    <form class="nl-form" aria-label="Newsletter signup" id="nlForm">
+      <input type="email" placeholder="your@email.com" aria-label="Email address" required>
+      <button type="submit" class="btn btn--dark">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-wordmark">CLA<span class="o">S</span>s AcT Detroit</div>
+        <p class="footer-tag">Kids. Community. Hip Hop.</p>
+        <p class="footer-501">Class Act Detroit is a registered 501(c)(3) nonprofit organization.<br>All donations are tax-deductible to the extent allowed by law.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="mailto:rashard@classactdetroit.org">Our Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#get-involved">Volunteer</a></li>
+          <li><a href="#get-involved">Enroll a Child</a></li>
+          <li><a href="mailto:rashard@classactdetroit.org">Partner With Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:rashard@classactdetroit.org">Email Us</a></li>
+          <li><a href="#">Detroit, Michigan</a></li>
+          <li><a href="mailto:rashard@classactdetroit.org">Press Inquiries</a></li>
+          <li><a href="mailto:rashard@classactdetroit.org">Grant Requests</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Class Act Detroit. All rights reserved.</p>
+      <div class="socials" aria-label="Social media">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+    });
+  });
+
+  // Newsletter
+  document.getElementById('nlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    if (email) {
+      e.target.parentElement.querySelector('p').textContent = '';
+      e.target.outerHTML = '<p style="font-size:1.2rem;font-weight:700;margin-top:1rem;">Thanks! We\'ll be in touch. ✊🏾</p>';
+    }
+  });
+
+  // Reduced motion: pause ticker
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.ticker-inner').style.animation = 'none';
+  }
+</script>
+
+</body>
+</html>
