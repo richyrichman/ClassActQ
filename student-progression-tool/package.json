@@ -1,0 +1,20 @@
+{
+  "name": "student-progression-tool",
+  "version": "1.0.0",
+  "description": "Local student progression tracker for Melodics and Koala Sampler lessons.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "npm install"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3",
+    "express": "^4.19.2",
+    "multer": "^2.0.0",
+    "open": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
